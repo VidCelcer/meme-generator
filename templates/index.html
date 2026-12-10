@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form action="/generate" method="post" enctype="multipart/form-data" class="card">
+  <label>Slika
+    <input type="file" name="image" accept="image/*" required>
+  </label>
+  <label>Zgornji tekst
+    <input type="text" name="top_text" placeholder="npr. KO DOCKER BUILD USPE V PRVO" maxlength="120">
+  </label>
+  <label>Spodnji tekst
+    <input type="text" name="bottom_text" placeholder="npr. NE DOTIKAJ SE NIČESAR VEČ" maxlength="120">
+  </label>
+  <button type="submit">Generiraj meme 🚀</button>
+</form>
+{% endblock %}
